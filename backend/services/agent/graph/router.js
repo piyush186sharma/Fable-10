@@ -40,6 +40,7 @@ Available agents:
 - pdf
 - ppt
 - vision 
+- email
 
 Rules:
 
@@ -75,6 +76,11 @@ vision:
   Generate image,
   create image
 
+email:
+  Draft or compose an email,
+  write a subject,
+  prepare a message for sending.
+
 Return ONLY one word:
 
 chat
@@ -83,6 +89,7 @@ coding
 pdf
 ppt
 vision
+email
 
 User Query:
  ${state.prompt}

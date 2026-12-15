@@ -30,11 +30,14 @@ function Home() {
         console.log(data)
     }
     return (
-        <div className='h-screen  flex bg-[#090909] text-white overflow-hidden'>
+        <div className='relative h-screen flex overflow-hidden bg-[#090909] text-white'>
+          <div className='pointer-events-none absolute inset-0' aria-hidden='true'>
+            <div className='absolute -left-28 top-1/4 h-[28rem] w-[28rem] rounded-full bg-red-700/[0.055] blur-[110px]' />
+            <div className='absolute right-[12%] -top-32 h-[32rem] w-[32rem] rounded-full bg-orange-500/[0.06] blur-[130px]' />
+            <div className='absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]' />
+          </div>
 
-<SideBar/>
-<ChatArea/>
-<Artifact/>
+<div className='relative z-10 contents'><SideBar/><ChatArea/><Artifact/></div>
 
 
 

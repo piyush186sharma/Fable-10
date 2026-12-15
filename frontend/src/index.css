@@ -14,9 +14,10 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 78% -10%, rgba(249, 115, 22, 0.10), transparent 28rem),
-    radial-gradient(circle at 18% 110%, rgba(220, 38, 38, 0.05), transparent 24rem),
-    #090909;
+    radial-gradient(circle at 82% -12%, rgba(249, 115, 22, 0.14), transparent 26rem),
+    radial-gradient(circle at 8% 112%, rgba(220, 38, 38, 0.09), transparent 30rem),
+    radial-gradient(circle at 52% 45%, rgba(255, 255, 255, 0.018), transparent 38rem),
+    linear-gradient(145deg, #0b0a0a 0%, #080808 55%, #0d0908 100%);
 }
 
 ::selection {
