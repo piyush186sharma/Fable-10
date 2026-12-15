@@ -153,8 +153,8 @@ function ChatInput() {
   ]
 
   return (
-    <div className='w-full overflow-hidden px-3 md:px-5 py-4 border-t border-white/[0.06] bg-[#0d0f14]'>
-      <div className='flex flex-col gap-2 bg-white/[0.03] border border-white/[0.07] rounded-2xl px-4 pt-3.5 pb-3'>
+    <div className='w-full overflow-hidden px-3 md:px-5 py-3 pb-4 border-t border-white/[0.05] bg-[#090909]/90 backdrop-blur-xl'>
+      <div className='flex flex-col gap-2 bg-white/[0.035] border border-white/[0.08] rounded-[20px] px-4 pt-3.5 pb-3 shadow-[0_12px_40px_rgba(0,0,0,.24)] focus-within:border-orange-500/25 focus-within:bg-white/[0.045] transition-all duration-200'>
 
         <div className='flex w-[80%] gap-2 pr-2 flex-wrap'>
           {agents.map((agent) => {
@@ -178,7 +178,7 @@ function ChatInput() {
             transition-all
 
             ${isActive
-                    ? "bg-gradient-to-r from-indigo-500 to-violet-600 text-white border-transparent shadow-[0_1px_8px_rgba(99,102,241,.35)]"
+                    ? "bg-gradient-to-r from-red-600 to-orange-500 text-white border-transparent shadow-[0_1px_8px_rgba(249,115,22,.35)]"
                     : "bg-white/[0.03] text-slate-400 border-white/[0.06] hover:bg-white/[0.07]"
                   }
           `}>
@@ -256,7 +256,7 @@ function ChatInput() {
           <button
             disabled={!value && isLoading}
             onClick={handleSendMessage}
-            className={`flex items-center justify-center w-8 h-8 rounded-lg border-none cursor-pointer transition-all duration-150 ${value.trim() ? "bg-linear-to-br from-indigo-500 to-violet-700 hover:opacity-90 text-white" : "bg-white/[0.05] text-slate-600 cursor-not-allowed"}`}>
+            className={`flex items-center justify-center w-9 h-9 rounded-xl border-none cursor-pointer transition-all duration-150 ${value.trim() ? "bg-linear-to-br from-red-600 to-orange-500 hover:brightness-110 text-white shadow-[0_8px_20px_rgba(249,115,22,.20)]" : "bg-white/[0.05] text-slate-600 cursor-not-allowed"}`}>
           <Send size={15} />
         </button>
       </div>

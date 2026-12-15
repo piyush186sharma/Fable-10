@@ -21,7 +21,7 @@ function LoadingAnimation() {
                     [0, 0.45, 0.9].map((delay, i) => (
                         <motion.div
                             key={i}
-                            className="absolute inset-0 rounded-full border border-cyan-400/30"
+                            className="absolute inset-0 rounded-full border border-orange-400/30"
                             initial={{ scale: 0.3, opacity: 0.55 }}
                             animate={{ scale: 1.7, opacity: 0 }}
                             transition={{
@@ -36,8 +36,8 @@ function LoadingAnimation() {
                 }
 
                 <motion.span
-                    className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-cyan-300 to-violet-400"
-                    style={{ boxShadow: "0 0 14px rgba(125,211,252,0.55)" }}
+                    className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-red-400 to-orange-400"
+                    style={{ boxShadow: "0 0 14px rgba(249,115,22,0.55)" }}
                     animate={{ scale: [1, 1.25, 1] }}
                     transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
 

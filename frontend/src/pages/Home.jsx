@@ -30,7 +30,7 @@ function Home() {
         console.log(data)
     }
     return (
-        <div className='h-screen  flex bg-[#0d0f14] text-white overflow-hidden'>
+        <div className='h-screen  flex bg-[#090909] text-white overflow-hidden'>
 
 <SideBar/>
 <ChatArea/>
@@ -40,7 +40,7 @@ function Home() {
 
 
 {!userData &&   <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur'>
-                <div className='w-[340px] bg-[#13151c] border border-white/[0.08] rounded-2xl p-7 flex flex-col gap-5'>
+                <div className='w-[340px] bg-[#111111]/95 backdrop-blur-xl border border-orange-500/20 rounded-3xl p-7 flex flex-col gap-5 shadow-[0_24px_80px_rgba(0,0,0,.55),0_0_40px_rgba(234,88,12,.08)]'>
                     <div className='flex flex-col gap-1'>
                         <h2 className='text-[17px] font-semibold text-slate-100 tracking-tight'>Welcome to Fable 10.0</h2>
                         <p className='text-[13px] text-slate-500'>Please login to continue using the app.</p>
