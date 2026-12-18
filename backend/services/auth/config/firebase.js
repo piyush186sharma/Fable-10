@@ -1,19 +1,25 @@
+import dotenv from "dotenv";
+dotenv.config();
 
 import { cert, initializeApp, getApps } from "firebase-admin/app";
 
-let app;
+const projectId = process.env.FIREBASE_PROJECT_ID;
+const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
+const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
 
-if (getApps().length === 0) {
-    app = initializeApp({
+if (!projectId || !clientEmail || !privateKey) {
+    throw new Error("Missing Firebase environment variables");
+}
+
+const app = getApps().length
+    ? getApps()[0]
+    : initializeApp({
         credential: cert({
-            projectId: process.env.FIREBASE_PROJECT_ID,
-            clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-            privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n")
+            projectId,
+            clientEmail,
+            privateKey
         })
     });
-} else {
-    app = getApps()[0];
-}
 
 export { app };
 export default app;
