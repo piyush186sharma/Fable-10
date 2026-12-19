@@ -56,29 +56,40 @@ function Home() {
     };
 
     // Complete login after returning from Google
-    useEffect(() => {
-        const completeLogin = async () => {
-            try {
-                const result = await getRedirectResult(auth);
+useEffect(() => {
+    const completeLogin = async () => {
+        console.log("1. Checking Google redirect result...");
 
-                if (result) {
-                    console.log("Google authentication successful");
+        try {
+            const result = await getRedirectResult(auth);
 
-                    const token = await result.user.getIdToken();
+            console.log("2. Redirect result:", result);
 
-                    await handleLogin(token);
-                }
-            } catch (error) {
-                console.error(
-                    "Redirect authentication error:",
-                    error.code,
-                    error.message
-                );
+            if (!result) {
+                console.log("No redirect result found!");
+                console.log("Current Firebase user:", auth.currentUser);
+                return;
             }
-        };
 
-        completeLogin();
-    }, []);
+            console.log("3. Google authentication successful");
+
+            const token = await result.user.getIdToken();
+
+            console.log("4. Firebase token generated:", !!token);
+
+            console.log("5. Calling backend login API...");
+
+            await handleLogin(token);
+
+            console.log("6. Backend login function completed");
+
+        } catch (error) {
+            console.error("Redirect authentication error:", error);
+        }
+    };
+
+    completeLogin();
+}, []);
 
     return (
         <div className='relative h-screen flex overflow-hidden bg-[#090909] text-white'>
