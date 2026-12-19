@@ -25,7 +25,10 @@ function Home() {
         try {
             const { data } = await api.post(
                 "/api/auth/login",
-                { token }
+                { token },
+                {
+                    withCredentials:true
+                }
             );
 
             dispatch(setUserdata(data));
