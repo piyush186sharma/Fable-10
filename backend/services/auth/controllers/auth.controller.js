@@ -43,6 +43,13 @@ export const login = async (req, res) => {
       "EX",
       7 * 24 * 60 * 60,
     );
+    const checkSession = await redis.get(`session-${sessionId}`);
+const checkUserSession = await redis.get(`user-session-${user._id}`);
+
+console.log("Redis session:", checkSession);
+console.log("Redis user session:", checkUserSession);
+
+console.log("Redis status:", redis.status);
 
     res.cookie("session", sessionId, {
       httpOnly: true,
