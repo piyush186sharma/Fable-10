@@ -1,3 +1,4 @@
+
 import React from "react";
 
 import { signInWithPopup } from "firebase/auth";
@@ -52,12 +53,10 @@ function Home() {
 
       console.log("Google authentication successful:", result.user.email);
 
-      // Generate Firebase ID token
       const token = await result.user.getIdToken();
 
       console.log("Firebase token generated");
 
-      // Send token to backend
       await handleLogin(token);
     } catch (error) {
       console.error("Google login error:", error.code, error.message);
@@ -86,6 +85,20 @@ function Home() {
       {!userData && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur">
           <div className="w-[340px] bg-[#111111]/95 backdrop-blur-xl border border-orange-500/20 rounded-3xl p-7 flex flex-col gap-5 shadow-[0_24px_80px_rgba(0,0,0,.55),0_0_40px_rgba(234,88,12,.08)]">
+
+            {/* Cold start disclaimer */}
+            <div className="flex items-start gap-2.5 rounded-xl border border-orange-500/20 bg-orange-500/[0.07] px-3 py-3">
+              <span className="text-orange-400 text-base mt-0.5">⚠</span>
+              <p className="text-[11px] leading-relaxed text-orange-200/80">
+                <span className="font-semibold text-orange-300">
+                  Heads up!
+                </span>{" "}
+                All backend microservices are hosted on free instances.
+                Please wait a moment while they wake up from inactivity.
+                Your first request may take around a minute.
+              </p>
+            </div>
+
             <div className="flex flex-col gap-1">
               <h2 className="text-[17px] font-semibold text-slate-100 tracking-tight">
                 Welcome to Fable 10.0
@@ -102,19 +115,6 @@ function Home() {
             >
               <FcGoogle size={15} />
               Continue With Google
-            </button>
-            <button
-              onClick={() => {
-                const popup = window.open(
-                  "https://accounts.google.com",
-                  "_blank",
-                  "width=500,height=600",
-                );
-
-                console.log("Popup window:", popup);
-              }}
-            >
-              Test Popup
             </button>
           </div>
         </div>
