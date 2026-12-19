@@ -1,12 +1,11 @@
 
-import React, { useEffect } from 'react';
-import {
-    signInWithPopup,
-    onAuthStateChanged
-} from 'firebase/auth';
+import React from 'react';
+
+import { signInWithPopup } from 'firebase/auth';
 
 import { auth, googleProvider } from '../../utils/firebase';
 import api from '../../utils/axios';
+
 import { FcGoogle } from "react-icons/fc";
 
 import { useDispatch, useSelector } from 'react-redux';
@@ -23,82 +22,65 @@ function Home() {
     // Send Firebase token to backend
     const handleLogin = async (token) => {
         try {
+            console.log("Calling backend login API...");
+
             const { data } = await api.post(
                 "/api/auth/login",
                 { token },
                 {
-                    withCredentials:true
+                    withCredentials: true
                 }
             );
 
+            console.log("Backend login successful:", data);
+
             dispatch(setUserdata(data));
 
-            console.log("Backend login successful");
         } catch (error) {
             console.error(
                 "Backend login error:",
+                error.response?.status,
                 error.response?.data || error.message
             );
         }
     };
 
-    // Google login using redirect
+    // Google login using popup
     const googleLogin = async () => {
-    try {
-        const result = await signInWithPopup(auth, googleProvider);
-
-        console.log("Google login successful:", result.user.email);
-
-        const token = await result.user.getIdToken();
-
-        console.log("Firebase token generated");
-
-        await handleLogin(token);
-
-    } catch (error) {
-        console.error("Google login error:", error.code, error.message);
-    }
-};
-
-    // Complete login after returning from Google
-useEffect(() => {
-    const completeLogin = async () => {
-        console.log("1. Checking Google redirect result...");
-
         try {
-            const result = await getRedirectResult(auth);
+            console.log("Opening Google login popup...");
 
-            console.log("2. Redirect result:", result);
+            const result = await signInWithPopup(
+                auth,
+                googleProvider
+            );
 
-            if (!result) {
-                console.log("No redirect result found!");
-                console.log("Current Firebase user:", auth.currentUser);
-                return;
-            }
+            console.log(
+                "Google authentication successful:",
+                result.user.email
+            );
 
-            console.log("3. Google authentication successful");
-
+            // Generate Firebase ID token
             const token = await result.user.getIdToken();
 
-            console.log("4. Firebase token generated:", !!token);
+            console.log("Firebase token generated");
 
-            console.log("5. Calling backend login API...");
-
+            // Send token to backend
             await handleLogin(token);
 
-            console.log("6. Backend login function completed");
-
         } catch (error) {
-            console.error("Redirect authentication error:", error);
+            console.error(
+                "Google login error:",
+                error.code,
+                error.message
+            );
         }
     };
-
-    completeLogin();
-}, []);
 
     return (
         <div className='relative h-screen flex overflow-hidden bg-[#090909] text-white'>
 
+            {/* Background effects */}
             <div
                 className='pointer-events-none absolute inset-0'
                 aria-hidden='true'
@@ -110,18 +92,21 @@ useEffect(() => {
                 <div className='absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]' />
             </div>
 
+            {/* Main application */}
             <div className='relative z-10 contents'>
                 <SideBar />
                 <ChatArea />
                 <Artifact />
             </div>
 
+            {/* Login modal */}
             {!userData && (
                 <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur'>
 
                     <div className='w-[340px] bg-[#111111]/95 backdrop-blur-xl border border-orange-500/20 rounded-3xl p-7 flex flex-col gap-5 shadow-[0_24px_80px_rgba(0,0,0,.55),0_0_40px_rgba(234,88,12,.08)]'>
 
                         <div className='flex flex-col gap-1'>
+
                             <h2 className='text-[17px] font-semibold text-slate-100 tracking-tight'>
                                 Welcome to Fable 10.0
                             </h2>
@@ -129,6 +114,7 @@ useEffect(() => {
                             <p className='text-[13px] text-slate-500'>
                                 Please login to continue using the app.
                             </p>
+
                         </div>
 
                         <button
