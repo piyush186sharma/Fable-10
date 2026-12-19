@@ -1,8 +1,8 @@
 
 import React, { useEffect } from 'react';
 import {
-    signInWithRedirect,
-    getRedirectResult
+    signInWithPopup,
+    onAuthStateChanged
 } from 'firebase/auth';
 
 import { auth, googleProvider } from '../../utils/firebase';
@@ -44,16 +44,21 @@ function Home() {
 
     // Google login using redirect
     const googleLogin = async () => {
-        try {
-            await signInWithRedirect(auth, googleProvider);
-        } catch (error) {
-            console.error(
-                "Google login error:",
-                error.code,
-                error.message
-            );
-        }
-    };
+    try {
+        const result = await signInWithPopup(auth, googleProvider);
+
+        console.log("Google login successful:", result.user.email);
+
+        const token = await result.user.getIdToken();
+
+        console.log("Firebase token generated");
+
+        await handleLogin(token);
+
+    } catch (error) {
+        console.error("Google login error:", error.code, error.message);
+    }
+};
 
     // Complete login after returning from Google
 useEffect(() => {
